@@ -1,0 +1,84 @@
+public class LongestValidParentheses {
+
+    /**
+     * Finds the length of the longest valid (well-formed) parentheses substring.
+     *
+     * Time Complexity:  O(n) — Two linear passes over the string of length n.
+     * Space Complexity: O(1) — Only constant integer variables are used.
+     *
+     * @param s Input string containing only '(' and ')'
+     * @return Length of the longest valid parentheses substring
+     */
+    public static int longestValidParentheses(String s) {
+        if (s == null || s.length() < 2) {
+            return 0;
+        }
+
+        int maxLen = 0;
+        int left = 0;
+        int right = 0;
+
+        // Pass 1: Left to Right
+        // Catches valid substrings where ')' never exceeds '('
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == '(') {
+                left++;
+            } else {
+                right++;
+            }
+
+            if (left == right) {
+                maxLen = Math.max(maxLen, 2 * right);
+            } else if (right > left) {
+                // Invalid prefix; reset counters
+                left = 0;
+                right = 0;
+            }
+        }
+
+        // Reset counters for the reverse pass
+        left = 0;
+        right = 0;
+
+        // Pass 2: Right to Left
+        // Catches valid substrings with leading unmatched '(' (e.g., "(()")
+        for (int i = s.length() - 1; i >= 0; i--) {
+            if (s.charAt(i) == '(') {
+                left++;
+            } else {
+                right++;
+            }
+
+            if (left == right) {
+                maxLen = Math.max(maxLen, 2 * left);
+            } else if (left > right) {
+                // Invalid suffix; reset counters
+                left = 0;
+                right = 0;
+            }
+        }
+
+        return maxLen;
+    }
+
+    public static void main(String[] args) {
+        // Standard test cases from the prompt
+        runTest("(()", 2);
+        runTest(")()())", 4);
+        runTest("", 0);
+
+        // Additional edge cases
+        runTest("()", 2);
+        runTest("()(()", 2);
+        runTest("()(())", 6);
+        runTest("((()))", 6);
+        runTest("))))(((", 0);
+    }
+
+    private static void runTest(String input, int expected) {
+        int actual = longestValidParentheses(input);
+        String status = (actual == expected) ? "PASS" : "FAIL";
+        System.out.printf("[%s] Input: \"%s\" | Expected: %d | Actual: %d%n",
+                status, input, expected, actual);
+    }
+}
