@@ -1,0 +1,8 @@
+[PASS] Input: "(()" | Expected: 2 | Actual: 2
+[PASS] Input: ")()())" | Expected: 4 | Actual: 4
+[PASS] Input: "" | Expected: 0 | Actual: 0
+[PASS] Input: "()" | Expected: 2 | Actual: 2
+[PASS] Input: "()(()" | Expected: 2 | Actual: 2
+[PASS] Input: "()(())" | Expected: 6 | Actual: 6
+[PASS] Input: "((()))" | Expected: 6 | Actual: 6
+[PASS] Input: "))))(((" | Expected: 0 | Actual: 0
